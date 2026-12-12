@@ -1,0 +1,21 @@
+# Dependencies & build outputs (should not be committed)
+node_modules/
+**/node_modules/
+backend copy/target/
+**/target/
+
+# Bundled Maven tool binaries
+backend copy/tools/
+
+# Duplicate frontend folder inside database copy
+database copy/frontend copy/
+
+# Frontend build output (regenerated via npm run build)
+frontend copy/dist/
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+*.iml
