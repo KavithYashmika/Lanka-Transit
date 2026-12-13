@@ -1,0 +1,14 @@
+# The deployable site is the Vite + React app in "frontend copy".
+# The Spring Boot backend ("backend copy") can't run on Netlify, so the
+# frontend is built in its built-in demo mode, which serves data from the
+# browser instead of calling /api.
+[build]
+  base = "frontend copy"
+  # Install from the lockfile first so the build works even where the
+  # automatic dependency install step doesn't run.
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_DEMO_MODE = "true"
